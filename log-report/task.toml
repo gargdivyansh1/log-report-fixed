@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a small JSON summary report."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = ["transform", "generate"]
+artifact_type = ["text_or_log_file", "generated_output_artifact"]
+expert_time_estimate_hours = 0.3
+model_tested = "n/a - validated via oracle solution and nop agent only (see verification_explanation)"
+agent_tested = "oracle, nop"
+difficulty_explanation = "Parse a small, fixed-format access log and emit summary stats; no edge cases beyond basic counting."
+solution_explanation = "Read /app/access.log line by line, count total requests, collect unique client IPs, and tally request paths to find the most frequent one."
+verification_explanation = "Verifier parses /app/report.json and checks it against independently-computed values (total_requests, unique_ips, top_path) for the fixed access.log, not just that the file exists."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+allow_internet = false
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
